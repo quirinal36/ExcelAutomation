@@ -1,0 +1,9 @@
+# 실제 값은 이 파일이나 저장소에 적지 말고 `npx wrangler secret put 이름`으로 등록한다.
+RESEND_API_KEY=
+MAIL_FROM=
+SOLAPI_API_KEY=
+SOLAPI_API_SECRET=
+SOLAPI_SENDER=
+SOLAPI_PF_ID=
+SOLAPI_APPLY_TEMPLATE_ID=
+SOLAPI_ADMIN_TEMPLATE_ID=

@@ -1,15 +1,29 @@
 {
   "name": "ai-excel-workshop",
+  "main": "worker/index.js",
   "compatibility_date": "2026-01-01",
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
     { "pattern": "ai.letscoding.kr", "custom_domain": true }
   ],
-  "build": {
-    "command": "node scripts/build-site.mjs"
-  },
+  // site/ 안의 파일만 공개된다. 강의자료와 원본데이터는 올라가지 않는다.
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "ADMIN_EMAIL": "leehg@letscoding.kr",
+    "ADMIN_PHONE": "01056790072"
+  },
+  // 같은 IP에서 1분에 3번까지만 신청을 받는다.
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "20261225", "simple": { "limit": 3, "period": 60 } }
+  ],
+  // 신청 내역 저장소. docs/erp-landing-setup.md의 1번을 마친 뒤 주석을 풀고 database_id를 채운다.
+  // "d1_databases": [
+  //   { "binding": "DB", "database_name": "erp-applications", "database_id": "", "migrations_dir": "migrations" }
+  // ],
+  "observability": { "logs": { "enabled": true } }
 }
